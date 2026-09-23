@@ -29,6 +29,13 @@ class InteractiveBracket extends Component
     public string $scheduledTime = '';
     public string $adminFeedbackMessage = '';
 
+    private function isAdmin(): bool
+    {
+        /** @var \App\Models\User|null $user */
+        $user = Auth::user();
+        return $user && $user->isAdmin();
+    }
+
     public function mount(Tournament $tournament): void
     {
         $this->tournament = $tournament;
@@ -63,7 +70,7 @@ class InteractiveBracket extends Component
 
     public function openScoreModal(int $matchId): void
     {
-        if (!Auth::check() || !Auth::user()->isAdmin()) {
+        if (!$this->isAdmin()) {
             return;
         }
 
@@ -94,7 +101,7 @@ class InteractiveBracket extends Component
 
     public function updateCourt(int $matchId, string $courtNumber): void
     {
-        if (!Auth::check() || !Auth::user()->isAdmin()) {
+        if (!$this->isAdmin()) {
             return;
         }
 
@@ -107,7 +114,7 @@ class InteractiveBracket extends Component
 
     public function saveMatchScore(): void
     {
-        if (!Auth::check() || !Auth::user()->isAdmin()) {
+        if (!$this->isAdmin()) {
             return;
         }
 
@@ -172,7 +179,7 @@ class InteractiveBracket extends Component
 
     public function resolveDispute(int $matchId, int $winnerTeamId): void
     {
-        if (!Auth::check() || !Auth::user()->isAdmin()) {
+        if (!$this->isAdmin()) {
             return;
         }
 

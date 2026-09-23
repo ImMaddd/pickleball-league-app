@@ -84,7 +84,7 @@
                 <span class="text-3xl font-black text-white">{{ $user->win_rate }}%</span>
             </div>
             <div class="w-full bg-slate-800 h-2 rounded-full mt-3 overflow-hidden">
-                <div class="bg-gradient-to-r from-blue-500 to-lime-400 h-full rounded-full transition-all duration-500" style="width: {{ $user->win_rate }}%"></div>
+                <div class="bg-gradient-to-r from-blue-500 to-lime-400 h-full rounded-full transition-all duration-500" style="width: {{ $user->win_rate }}%;"></div>
             </div>
         </div>
 

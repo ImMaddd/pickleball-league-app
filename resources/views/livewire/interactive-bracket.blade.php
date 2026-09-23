@@ -16,7 +16,7 @@
 
     <!-- Division Category Tabs & Director Live Bar -->
     <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 p-4 rounded-2xl backdrop-blur-xl">
-        <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0 scrollbar-thin">
+        <div class="flex flex-wrap items-center gap-2 w-full sm:w-auto">
             @foreach($categories as $cat)
                 <button 
                     wire:click="setCategory('{{ $cat }}')"
@@ -88,10 +88,10 @@
                         <div class="flex flex-col justify-around flex-1 gap-8 py-2">
                             @foreach($matches as $match)
                                 <div 
-                                    class="group relative bg-slate-900/90 border rounded-3xl p-5 transition-all duration-200 shadow-xl {{ $match->status === 'completed' ? 'border-slate-800 hover:border-lime-500/50' : ($match->status === 'disputed' ? 'border-red-500/60 shadow-red-500/10' : ($match->status === 'in_progress' ? 'border-amber-500/50 shadow-amber-500/5' : 'border-slate-800/80 hover:border-slate-700')) }}"
+                                    class="group relative bg-slate-900/90 border rounded-2xl p-3.5 transition-all duration-200 shadow-md {{ $match->status === 'completed' ? 'border-slate-800 hover:border-lime-500/50' : ($match->status === 'disputed' ? 'border-red-500/60 shadow-red-500/10' : ($match->status === 'in_progress' ? 'border-amber-500/50 shadow-amber-500/5' : 'border-slate-800/80 hover:border-slate-700')) }}"
                                 >
                                     <!-- Match Meta Bar -->
-                                    <div class="flex items-center justify-between text-xs text-slate-400 mb-3 pb-2 border-b border-slate-800/60">
+                                    <div class="flex items-center justify-between text-xs text-slate-400 mb-2 pb-2 border-b border-slate-800/60">
                                         <div class="flex items-center gap-2">
                                             <span class="font-bold text-slate-300">#{{ $match->match_number }}</span>
                                             @if($match->court_number)
@@ -116,23 +116,23 @@
                                         $team1Won = $match->winner_id && $match->winner_id === $match->team1_id;
                                         $team2Won = $match->winner_id && $match->winner_id === $match->team2_id;
                                     @endphp
-                                    <div class="flex items-center justify-between p-2.5 rounded-xl transition {{ $team1Won ? 'bg-lime-500/10 text-lime-400 font-bold' : ($match->team1_id ? 'text-white' : 'text-slate-500') }}">
-                                        <div class="flex items-center gap-2.5 truncate pr-2">
+                                    <div class="flex items-center justify-between p-2 rounded-xl transition {{ $team1Won ? 'bg-lime-500/10 text-lime-400 font-bold' : ($match->team1_id ? 'text-white' : 'text-slate-500') }}">
+                                        <div class="flex items-center gap-2 truncate pr-2">
                                             @if($match->team1 && $match->team1->seed)
-                                                <span class="text-xs w-5 h-5 rounded bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold">{{ $match->team1->seed }}</span>
+                                                <span class="text-[10px] w-4 h-4 rounded bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold">{{ $match->team1->seed }}</span>
                                             @endif
-                                            <span class="text-sm truncate">{{ $match->team1 ? $match->team1->team_name : 'TBD' }}</span>
+                                            <span class="text-xs truncate">{{ $match->team1 ? $match->team1->team_name : 'TBD' }}</span>
                                         </div>
 
-                                        <div class="flex items-center gap-1.5 shrink-0 font-mono text-sm">
+                                        <div class="flex items-center gap-1.5 shrink-0 font-mono text-xs">
                                             @if($match->status === 'completed' && !empty($match->set_scores))
                                                 @foreach($match->set_scores as $set)
-                                                    <span class="px-2 py-0.5 rounded {{ ($set['team1'] ?? 0) > ($set['team2'] ?? 0) ? 'bg-lime-400/20 text-lime-300 font-bold' : 'text-slate-500' }}">
+                                                    <span class="px-1.5 py-0.5 rounded {{ ($set['team1'] ?? 0) > ($set['team2'] ?? 0) ? 'bg-lime-400/20 text-lime-300 font-bold' : 'text-slate-500' }}">
                                                         {{ $set['team1'] ?? 0 }}
                                                     </span>
                                                 @endforeach
                                             @elseif($team1Won)
-                                                <span class="text-lime-400 text-sm font-bold">W</span>
+                                                <span class="text-lime-400 text-xs font-bold">W</span>
                                             @endif
                                         </div>
                                     </div>
@@ -141,36 +141,36 @@
                                     <div class="h-px bg-slate-800/80 my-1 mx-2"></div>
 
                                     <!-- Team 2 Row -->
-                                    <div class="flex items-center justify-between p-2.5 rounded-xl transition {{ $team2Won ? 'bg-lime-500/10 text-lime-400 font-bold' : ($match->team2_id ? 'text-white' : 'text-slate-500') }}">
-                                        <div class="flex items-center gap-2.5 truncate pr-2">
+                                    <div class="flex items-center justify-between p-2 rounded-xl transition {{ $team2Won ? 'bg-lime-500/10 text-lime-400 font-bold' : ($match->team2_id ? 'text-white' : 'text-slate-500') }}">
+                                        <div class="flex items-center gap-2 truncate pr-2">
                                             @if($match->team2 && $match->team2->seed)
-                                                <span class="text-xs w-5 h-5 rounded bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold">{{ $match->team2->seed }}</span>
+                                                <span class="text-[10px] w-4 h-4 rounded bg-slate-800 text-slate-400 flex items-center justify-center font-mono font-bold">{{ $match->team2->seed }}</span>
                                             @endif
-                                            <span class="text-sm truncate">{{ $match->team2 ? $match->team2->team_name : 'TBD' }}</span>
+                                            <span class="text-xs truncate">{{ $match->team2 ? $match->team2->team_name : 'TBD' }}</span>
                                         </div>
 
-                                        <div class="flex items-center gap-1.5 shrink-0 font-mono text-sm">
+                                        <div class="flex items-center gap-1.5 shrink-0 font-mono text-xs">
                                             @if($match->status === 'completed' && !empty($match->set_scores))
                                                 @foreach($match->set_scores as $set)
-                                                    <span class="px-2 py-0.5 rounded {{ ($set['team2'] ?? 0) > ($set['team1'] ?? 0) ? 'bg-lime-400/20 text-lime-300 font-bold' : 'text-slate-500' }}">
+                                                    <span class="px-1.5 py-0.5 rounded {{ ($set['team2'] ?? 0) > ($set['team1'] ?? 0) ? 'bg-lime-400/20 text-lime-300 font-bold' : 'text-slate-500' }}">
                                                         {{ $set['team2'] ?? 0 }}
                                                     </span>
                                                 @endforeach
                                             @elseif($team2Won)
-                                                <span class="text-lime-400 text-sm font-bold">W</span>
+                                                <span class="text-lime-400 text-xs font-bold">W</span>
                                             @endif
                                         </div>
                                     </div>
 
                                     <!-- Action Bar: View Details & Admin Input Score / Resolve -->
-                                    <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2">
+                                    <div class="mt-3 pt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-2">
                                         <button 
                                             type="button" 
                                             wire:click="viewMatch({{ $match->id }})" 
-                                            class="text-xs font-semibold text-slate-400 hover:text-white transition flex items-center gap-1 group/btn"
+                                            class="text-[11px] font-semibold text-slate-400 hover:text-white transition flex items-center gap-1 group/btn"
                                         >
                                             <span>View Details</span>
-                                            <svg class="w-4 h-4 text-lime-400 group-hover/btn:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+                                            <svg class="w-3.5 h-3.5 text-lime-400 group-hover/btn:translate-x-0.5 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
                                         </button>
 
                                         @if(auth()->check() && auth()->user()->isAdmin())
@@ -178,17 +178,17 @@
                                                 <button 
                                                     type="button" 
                                                     wire:click="openScoreModal({{ $match->id }})" 
-                                                    class="px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 shadow-sm {{ $match->status === 'disputed' ? 'bg-red-500 hover:bg-red-400 text-slate-950 font-black animate-pulse' : ($match->status === 'completed' ? 'bg-slate-800 hover:bg-slate-700 text-lime-400 border border-slate-700' : 'bg-lime-400 hover:bg-lime-300 text-slate-950 shadow-lime-400/20 font-extrabold') }}"
+                                                    class="px-2.5 py-1 rounded-lg text-[10px] font-bold transition flex items-center gap-1.5 shadow-sm {{ $match->status === 'disputed' ? 'bg-red-500 hover:bg-red-400 text-slate-950 font-black animate-pulse' : ($match->status === 'completed' ? 'bg-slate-800 hover:bg-slate-700 text-lime-400 border border-slate-700' : 'bg-lime-400 hover:bg-lime-300 text-slate-950 shadow-lime-400/20 font-extrabold') }}"
                                                 >
                                                     @if($match->status === 'disputed')
-                                                        <svg class="w-3.5 h-3.5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
+                                                        <svg class="w-3 h-3 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" /></svg>
                                                         <span>Resolve Dispute</span>
                                                     @elseif($match->status === 'completed')
-                                                        <svg class="w-3.5 h-3.5 text-lime-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
+                                                        <svg class="w-3 h-3 text-lime-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
                                                         <span>Score / Resolve</span>
                                                     @else
-                                                        <svg class="w-3.5 h-3.5 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
-                                                        <span>Input Score / Resolve</span>
+                                                        <svg class="w-3 h-3 text-slate-950" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                                                        <span>Input Score</span>
                                                     @endif
                                                 </button>
                                             @else

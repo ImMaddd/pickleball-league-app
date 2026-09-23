@@ -92,6 +92,19 @@ class InteractiveBracket extends Component
         $this->editingMatch = null;
     }
 
+    public function updateCourt(int $matchId, string $courtNumber): void
+    {
+        if (!Auth::check() || !Auth::user()->isAdmin()) {
+            return;
+        }
+
+        $match = TournamentMatch::find($matchId);
+        if ($match) {
+            $match->update(['court_number' => $courtNumber]);
+            $this->adminFeedbackMessage = "Court updated for Match #{$match->match_number}.";
+        }
+    }
+
     public function saveMatchScore(): void
     {
         if (!Auth::check() || !Auth::user()->isAdmin()) {

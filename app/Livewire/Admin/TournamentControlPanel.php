@@ -36,6 +36,11 @@ class TournamentControlPanel extends Component
     public int $team2Set3 = 0;
     public ?int $overrideWinnerId = null;
     public string $matchStatus = 'completed'; // completed, in_progress, disputed
+    
+    // Edit Match Modal
+    public bool $showEditMatchModal = false;
+    public string $courtNumber = '';
+    public string $scheduledTime = '';
 
     // Seed Override Tool
     public bool $showSeedModal = false;
@@ -305,6 +310,35 @@ class TournamentControlPanel extends Component
     {
         $this->showScoreModal = false;
         $this->editingMatch = null;
+    }
+
+    public function openEditMatchModal(int $matchId): void
+    {
+        $match = TournamentMatch::findOrFail($matchId);
+        $this->editingMatch = $match;
+        $this->courtNumber = $match->court_number ?? '';
+        $this->scheduledTime = $match->scheduled_time ? Carbon::parse($match->scheduled_time)->format('Y-m-d\TH:i') : '';
+        $this->matchStatus = $match->status;
+        $this->showEditMatchModal = true;
+    }
+
+    public function closeEditMatchModal(): void
+    {
+        $this->showEditMatchModal = false;
+        $this->editingMatch = null;
+    }
+
+    public function saveMatchDetails(): void
+    {
+        if (!$this->editingMatch) return;
+
+        $this->editingMatch->court_number = $this->courtNumber;
+        $this->editingMatch->scheduled_time = $this->scheduledTime ? Carbon::parse($this->scheduledTime) : null;
+        $this->editingMatch->status = $this->matchStatus;
+        $this->editingMatch->save();
+
+        $this->adminMessage = "Match #{$this->editingMatch->match_number} details updated!";
+        $this->closeEditMatchModal();
     }
 
     public function saveMatchScore(): void

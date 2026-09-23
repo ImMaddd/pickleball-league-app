@@ -312,7 +312,15 @@
                                             {{ ucfirst($match->status) }}
                                         </span>
                                     </td>
-                                    <td class="p-4 text-right">
+                                    <td class="p-4 text-right flex items-center justify-end gap-2">
+                                        <button 
+                                            wire:click="openEditMatchModal({{ $match->id }})" 
+                                            type="button" 
+                                            class="px-3 py-2 bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white font-bold rounded-xl text-xs transition border border-slate-700"
+                                            title="Edit Court & Schedule"
+                                        >
+                                            Edit
+                                        </button>
                                         <button 
                                             wire:click="openScoreModal({{ $match->id }})" 
                                             type="button" 
@@ -1306,6 +1314,45 @@
                     <button wire:click="adminAddPlayer" type="button" class="px-6 py-2.5 bg-lime-500 hover:bg-lime-400 text-slate-950 font-black rounded-xl text-sm transition shadow-lg shadow-lime-500/20">
                         Confirm & Add to Roster
                     </button>
+                </div>
+            </div>
+        </div>
+    @endif
+    @if($showEditMatchModal && $editingMatch)
+        <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
+            <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+                <button wire:click="closeEditMatchModal" type="button" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2 rounded-full hover:bg-slate-800 transition">
+                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" /></svg>
+                </button>
+
+                <div class="mb-5">
+                    <span class="text-xs font-bold text-lime-400 uppercase tracking-wider block">Edit Match Details</span>
+                    <h3 class="text-xl font-black text-white mt-1">Match #{{ $editingMatch->match_number }} • {{ $editingMatch->round_name }}</h3>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Court Assignment</label>
+                        <input type="text" wire:model="courtNumber" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:border-lime-400 focus:outline-none" placeholder="e.g. Court 1">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Scheduled Time</label>
+                        <input type="datetime-local" wire:model="scheduledTime" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:border-lime-400 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-400 uppercase mb-2">Match Status</label>
+                        <select wire:model="matchStatus" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-white text-sm focus:border-lime-400 focus:outline-none">
+                            <option value="scheduled">Scheduled</option>
+                            <option value="in_progress">In Progress</option>
+                            <option value="disputed">Disputed</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mt-8 flex justify-end gap-3 pt-6 border-t border-slate-800">
+                    <button wire:click="closeEditMatchModal" type="button" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold rounded-xl text-xs transition">Cancel</button>
+                    <button wire:click="saveMatchDetails" type="button" class="px-6 py-2.5 bg-lime-400 hover:bg-lime-300 text-slate-950 font-black rounded-xl text-xs transition shadow-lg shadow-lime-400/20">Save Details</button>
                 </div>
             </div>
         </div>

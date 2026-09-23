@@ -18,8 +18,8 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1. Create Admin (Director)
-        $admin = User::firstOrCreate(
-            ['email' => 'admin@pickleball.test'],
+        $admin = User::updateOrCreate(
+            ['email' => 'admin@example.com'],
             [
                 'name' => 'Tournament Director Dave',
                 'password' => Hash::make('password'),
@@ -31,8 +31,8 @@ class DatabaseSeeder extends Seeder
         );
 
         // 2. Create Primary Demo Player
-        $demoPlayer = User::firstOrCreate(
-            ['email' => 'player@pickleball.test'],
+        $demoPlayer = User::updateOrCreate(
+            ['email' => 'player@example.com'],
             [
                 'name' => 'Marcus Vance',
                 'password' => Hash::make('password'),
